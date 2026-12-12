@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "#skycore:has_durability/durable",
+      "required": false
+    },
+    {
+      "id": "#skycore:has_durability/bows",
+      "required": false
+    },
+    {
+      "id": "#skycore:has_durability/crossbows",
+      "required": false
+    }
+  ]
+}

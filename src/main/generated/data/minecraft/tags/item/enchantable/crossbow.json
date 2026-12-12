@@ -1,0 +1,8 @@
+{
+  "values": [
+    {
+      "id": "#skycore:has_durability/crossbows",
+      "required": false
+    }
+  ]
+}

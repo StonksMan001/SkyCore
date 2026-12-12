@@ -1,0 +1,4 @@
+// 26.4	-999999999-01-01T00:00:00	SkyCore/Tags for minecraft:item
+69ae62aa6b54ce97f19aeb3028c6877674d1ab9c data/minecraft/tags/item/enchantable/bow.json
+31a282e78a40e4810eb62013c9cb014f21fab084 data/minecraft/tags/item/enchantable/crossbow.json
+e430bbf617aad0540b2bb9021d8ff9354c1c8999 data/minecraft/tags/item/enchantable/durability.json

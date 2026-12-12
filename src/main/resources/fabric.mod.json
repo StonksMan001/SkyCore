@@ -1,0 +1,50 @@
+{
+	"schemaVersion": 1,
+	"id": "skycore",
+	"version": "${version}",
+	"name": "SkyCore",
+	"description": "SkyCore is a lightweight Minecraft mod library for small developer utilities",
+	"authors": [
+		{"name": "Qbaesz13 [lead-developer] (Discord: #stonksman01)"}
+	],
+	"contact": {
+		"homepage": "https://github.com/StonksMan001/SkyCore",
+		"sources": "https://github.com/StonksMan001/SkyCore",
+		"issues": "https://github.com/StonksMan001/SkyCore/issues"
+	},
+	"license": "CC0-1.0",
+	"icon": "assets/skycore/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"net.qbaesz13.skycore.SkyCore"
+		],
+		"client": [
+			"net.qbaesz13.skycore.SkyCoreClient"
+		],
+		"fabric-datagen": [
+			"net.qbaesz13.skycore.SkyCoreDataGenerator"
+		]
+	},
+	"mixins": [
+		"skycore.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4",
+		"java": ">=25",
+		"fabric-api": "*"
+	},
+	"suggests": {
+		"modmenu": "*"
+	},
+	"custom": {
+		"modmenu": {
+			"links": {
+				"modmenu.discord": "https://discord.gg/E68h7WRKRT"
+			},
+			"badges": [ "library" ],
+			"update_checker": true
+		}
+	}
+}

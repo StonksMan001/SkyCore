@@ -1,0 +1,23 @@
+{
+	"required": true,
+	"package": "net.qbaesz13.skycore.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"mixins": [
+		"BowItemMixin",
+		"GrindstoneMenuMixin"
+	],
+	"client": [
+		"accessors.FireBlockAccessors",
+		"client.AbstractClientPlayerMixin",
+		"client.AvatarRendererMixin"
+	],
+	"mixinextras": {
+		"minVersion": "0.5.0"
+	},
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	}
+}
