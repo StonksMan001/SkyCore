@@ -201,10 +201,11 @@ public class SkyCore implements ModInitializer {
 			return registerItemThatHasBlock(block, BlockItem::new, properties);
 		}
 		public Item registerItemThatHasBlock(Block block, BiFunction<Block, Item.Properties, Item> function, Item.Properties properties) {
-			String name = BuiltInRegistries.BLOCK.wrapAsHolder(block).getRegisteredName().split(":")[1];
-			return registerItem(name, properties_ -> function.apply(block, properties_), properties
+			Identifier blockId = BuiltInRegistries.BLOCK.getKey(block);
+			ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, blockId);
+			return registerItem(blockId.getPath(), itemKey, itemProperties -> function.apply(block, itemProperties), properties
 					.useItemDescriptionPrefix()
-					.setId(ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(this.modId, name))));
+					.setId(itemKey));
 		}
 		public Item registerItem(String name, Function<Item.Properties, Item> function, Item.Properties properties) {
 			return registerItem(name, ResourceKey.create(Registries.ITEM, this.id(name)), function, properties);
