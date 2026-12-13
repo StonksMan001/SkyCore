@@ -67,7 +67,6 @@ public class SkyCore implements ModInitializer {
 		SC_EnchantmentTags.register();
 		SC_ItemTags.register();
 	}
-
 	public static class ModCore {
 		public final String modId;
 		public String prefixId;
@@ -85,26 +84,6 @@ public class SkyCore implements ModInitializer {
 		private Identifier id(String id) {
 			return Identifier.fromNamespaceAndPath(modId, prefixId != null ? prefixId + "__" + id : id);
 		}
-
-		/* <Resource key getters> */
-		@SuppressWarnings("unchecked")
-		public <T> ResourceKey<T> getResourceKey(T obj) {
-			Optional<? extends ResourceKey<?>> key = switch (obj) {
-				case Item item -> BuiltInRegistries.ITEM.getResourceKey(item);
-				case Block block -> BuiltInRegistries.BLOCK.getResourceKey(block);
-				case null, default -> Optional.empty();
-			};
-			return (ResourceKey<T>) key.orElse(null);
-		}
-		@SafeVarargs
-		@SuppressWarnings("unchecked")
-        public final <T> ResourceKey<T>[] getResourceKeys(T... objs) {
-			return Arrays.stream(objs)
-					.map(this::getResourceKey)
-					.toArray(ResourceKey[]::new);
-		}
-		/* </Resource key getters> */
-
 		/* <ResourceKey creation helper methods> */
 		public ResourceKey<Enchantment> createEnchantmentResourceKey(String name) {
 			return ResourceKey.create(Registries.ENCHANTMENT, this.id(name));

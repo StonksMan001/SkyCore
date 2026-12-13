@@ -50,85 +50,83 @@ import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 
 public class SkyCoreDataGenAPI {
-    public abstract static class SC_BlockTagsProvider extends FabricTagsProvider.BlockTagsProvider {
-        private final SkyCore.ModCore core;
-        public SC_BlockTagsProvider(SkyCore.ModCore core, FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registryLookupFuture) {
+    public abstract static class SC_BlockTagsProvider extends FabricTagsProvider.BlockTagsProvider implements ResourceKeyUtils {
+        public SC_BlockTagsProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registryLookupFuture) {
             super(output, registryLookupFuture);
-            this.core = core;
         }
         protected void createStoneSetTags(BlockFamily stoneFamily) {
             addToTagIfPresent(BlockTags.MINEABLE_WITH_PICKAXE, Set.of(
-                    core.getResourceKey(stoneFamily.getBaseBlock()),
-                    core.getResourceKey(stoneFamily.get(BlockFamily.Variant.STAIRS)),
-                    core.getResourceKey(stoneFamily.get(BlockFamily.Variant.SLAB))
+                    getRK(stoneFamily.getBaseBlock()),
+                    getRK(stoneFamily.get(BlockFamily.Variant.STAIRS)),
+                    getRK(stoneFamily.get(BlockFamily.Variant.SLAB))
             ));
-            addToTagIfPresent(BlockTags.STAIRS, core.getResourceKey(stoneFamily.get(BlockFamily.Variant.STAIRS)));
-            addToTagIfPresent(BlockTags.SLABS, core.getResourceKey(stoneFamily.get(BlockFamily.Variant.SLAB)));
-            addToTagIfPresent(BlockTags.WALLS, core.getResourceKey(stoneFamily.get(BlockFamily.Variant.WALL)));
+            addToTagIfPresent(BlockTags.STAIRS, getRK(stoneFamily.get(BlockFamily.Variant.STAIRS)));
+            addToTagIfPresent(BlockTags.SLABS, getRK(stoneFamily.get(BlockFamily.Variant.SLAB)));
+            addToTagIfPresent(BlockTags.WALLS, getRK(stoneFamily.get(BlockFamily.Variant.WALL)));
         }
         protected void createWoodSetTags(TagKey<Block> tagForLogs, Block wood, Block strippedWood, SaplingBlock sapling,
                                          BlockFamily woodFamily, boolean isLogNatural) {
-            builder(tagForLogs).add(core.getResourceKeys(woodFamily.get(BlockFamily.Variant.LOG), wood, woodFamily.get(BlockFamily.Variant.STRIPPED_LOG), strippedWood));
+            builder(tagForLogs).add(getRKs(woodFamily.get(BlockFamily.Variant.LOG), wood, woodFamily.get(BlockFamily.Variant.STRIPPED_LOG), strippedWood));
             builder(BlockItemTags.LOGS_THAT_BURN.block()).addTag(tagForLogs);
 
-            addToTagIfPresent(BlockTags.PLANKS, core.getResourceKey(woodFamily.getBaseBlock()));
-            addToTagIfPresent(BlockTags.WOODEN_STAIRS, core.getResourceKey(woodFamily.get(BlockFamily.Variant.STAIRS)));
-            addToTagIfPresent(BlockTags.WOODEN_SLABS, core.getResourceKey(woodFamily.get(BlockFamily.Variant.SLAB)));
-            addToTagIfPresent(BlockTags.WOODEN_FENCES, core.getResourceKey(woodFamily.get(BlockFamily.Variant.FENCE)));
-            addToTagIfPresent(BlockTags.FENCE_GATES, core.getResourceKey(woodFamily.get(BlockFamily.Variant.FENCE_GATE)));
-            addToTagIfPresent(BlockTags.WOODEN_DOORS, core.getResourceKey(woodFamily.get(BlockFamily.Variant.DOOR)));
-            addToTagIfPresent(BlockTags.WOODEN_TRAPDOORS, core.getResourceKey(woodFamily.get(BlockFamily.Variant.TRAPDOOR)));
-            addToTagIfPresent(BlockTags.WOODEN_PRESSURE_PLATES, core.getResourceKey(woodFamily.get(BlockFamily.Variant.PRESSURE_PLATE)));
-            addToTagIfPresent(BlockTags.WOODEN_BUTTONS, core.getResourceKey(woodFamily.get(BlockFamily.Variant.BUTTON)));
-            addToTagIfPresent(BlockTags.STANDING_SIGNS, core.getResourceKey(woodFamily.get(BlockFamily.Variant.SIGN)));
-            addToTagIfPresent(BlockTags.WALL_SIGNS, core.getResourceKey(woodFamily.get(BlockFamily.Variant.WALL_SIGN)));
-            addToTagIfPresent(BlockTags.CEILING_HANGING_SIGNS, core.getResourceKey(woodFamily.get(BlockFamily.Variant.HANGING_SIGN)));
-            addToTagIfPresent(BlockTags.WALL_HANGING_SIGNS, core.getResourceKey(woodFamily.get(BlockFamily.Variant.WALL_HANGING_SIGN)));
+            addToTagIfPresent(BlockTags.PLANKS, getRK(woodFamily.getBaseBlock()));
+            addToTagIfPresent(BlockTags.WOODEN_STAIRS, getRK(woodFamily.get(BlockFamily.Variant.STAIRS)));
+            addToTagIfPresent(BlockTags.WOODEN_SLABS, getRK(woodFamily.get(BlockFamily.Variant.SLAB)));
+            addToTagIfPresent(BlockTags.WOODEN_FENCES, getRK(woodFamily.get(BlockFamily.Variant.FENCE)));
+            addToTagIfPresent(BlockTags.FENCE_GATES, getRK(woodFamily.get(BlockFamily.Variant.FENCE_GATE)));
+            addToTagIfPresent(BlockTags.WOODEN_DOORS, getRK(woodFamily.get(BlockFamily.Variant.DOOR)));
+            addToTagIfPresent(BlockTags.WOODEN_TRAPDOORS, getRK(woodFamily.get(BlockFamily.Variant.TRAPDOOR)));
+            addToTagIfPresent(BlockTags.WOODEN_PRESSURE_PLATES, getRK(woodFamily.get(BlockFamily.Variant.PRESSURE_PLATE)));
+            addToTagIfPresent(BlockTags.WOODEN_BUTTONS, getRK(woodFamily.get(BlockFamily.Variant.BUTTON)));
+            addToTagIfPresent(BlockTags.STANDING_SIGNS, getRK(woodFamily.get(BlockFamily.Variant.SIGN)));
+            addToTagIfPresent(BlockTags.WALL_SIGNS, getRK(woodFamily.get(BlockFamily.Variant.WALL_SIGN)));
+            addToTagIfPresent(BlockTags.CEILING_HANGING_SIGNS, getRK(woodFamily.get(BlockFamily.Variant.HANGING_SIGN)));
+            addToTagIfPresent(BlockTags.WALL_HANGING_SIGNS, getRK(woodFamily.get(BlockFamily.Variant.WALL_HANGING_SIGN)));
 
-            addToTagIfPresent(BlockItemTags.SAPLINGS.block(), core.getResourceKey(sapling));
+            addToTagIfPresent(BlockItemTags.SAPLINGS.block(), getRK(sapling));
 
-            if (isLogNatural) builder(BlockTags.OVERWORLD_NATURAL_LOGS).add(core.getResourceKey(woodFamily.get(BlockFamily.Variant.LOG)));
+            if (isLogNatural) builder(BlockTags.OVERWORLD_NATURAL_LOGS).add(getRK(woodFamily.get(BlockFamily.Variant.LOG)));
         }
         protected void createGrassTags(Block grass) {
-            builder(BlockTags.REPLACEABLE_BY_TREES).add(core.getResourceKey(grass));
-            builder(BlockTags.REPLACEABLE_BY_MUSHROOMS).add(core.getResourceKey(grass));
-            builder(BlockTags.WASHED_AWAY_BY_FLUIDS).add(core.getResourceKey(grass));
+            builder(BlockTags.REPLACEABLE_BY_TREES).add(getRK(grass));
+            builder(BlockTags.REPLACEABLE_BY_MUSHROOMS).add(getRK(grass));
+            builder(BlockTags.WASHED_AWAY_BY_FLUIDS).add(getRK(grass));
         }
         protected void createSheepEdibleGrassTags(Block grass) {
-            builder(BlockTags.EDIBLE_FOR_SHEEP).add(core.getResourceKey(grass));
+            builder(BlockTags.EDIBLE_FOR_SHEEP).add(getRK(grass));
             createGrassTags(grass);
         }
         protected void createVanillaMossTags(Block moss, Block carpet) {
-            builder(BlockTags.SUPPORTS_SMALL_DRIPLEAF).add(core.getResourceKey(moss));
-            builder(BlockTags.SUPPORTS_BIG_DRIPLEAF).add(core.getResourceKey(moss));
-            builder(BlockTags.SNIFFER_EGG_HATCH_BOOST).add(core.getResourceKey(moss));
-            builder(BlockTags.MANGROVE_LOGS_CAN_GROW_THROUGH).add(core.getResourceKey(carpet));
-            builder(BlockTags.MANGROVE_ROOTS_CAN_GROW_THROUGH).add(core.getResourceKey(carpet));
+            builder(BlockTags.SUPPORTS_SMALL_DRIPLEAF).add(getRK(moss));
+            builder(BlockTags.SUPPORTS_BIG_DRIPLEAF).add(getRK(moss));
+            builder(BlockTags.SNIFFER_EGG_HATCH_BOOST).add(getRK(moss));
+            builder(BlockTags.MANGROVE_LOGS_CAN_GROW_THROUGH).add(getRK(carpet));
+            builder(BlockTags.MANGROVE_ROOTS_CAN_GROW_THROUGH).add(getRK(carpet));
             createDefaultMossTags(moss, carpet);
         }
         protected void createDefaultMossTags(Block moss, Block carpet) {
-            builder(BlockTags.MOSS_BLOCKS).add(core.getResourceKey(moss));
-            builder(BlockTags.DIRT).add(core.getResourceKey(moss));
+            builder(BlockTags.MOSS_BLOCKS).add(getRK(moss));
+            builder(BlockTags.DIRT).add(getRK(moss));
 
-            builder(BlockTags.MINEABLE_WITH_HOE).add(core.getResourceKey(moss));
-            builder(BlockTags.BLOCKS_MOTION_NO_LEAVES).add(core.getResourceKey(moss));
-            builder(BlockTags.COMBINATION_STEP_SOUND_BLOCKS).add(core.getResourceKey(carpet));
-            builder(BlockTags.MINEABLE_WITH_HOE).add(core.getResourceKey(carpet));
-            builder(BlockTags.REPLACEABLE_BY_TREES).add(core.getResourceKey(carpet));
-            builder(BlockTags.REPLACEABLE_BY_MUSHROOMS).add(core.getResourceKey(carpet));
-            builder(BlockTags.WASHED_AWAY_BY_FLUIDS).add(core.getResourceKey(carpet));
+            builder(BlockTags.MINEABLE_WITH_HOE).add(getRK(moss));
+            builder(BlockTags.BLOCKS_MOTION_NO_LEAVES).add(getRK(moss));
+            builder(BlockTags.COMBINATION_STEP_SOUND_BLOCKS).add(getRK(carpet));
+            builder(BlockTags.MINEABLE_WITH_HOE).add(getRK(carpet));
+            builder(BlockTags.REPLACEABLE_BY_TREES).add(getRK(carpet));
+            builder(BlockTags.REPLACEABLE_BY_MUSHROOMS).add(getRK(carpet));
+            builder(BlockTags.WASHED_AWAY_BY_FLUIDS).add(getRK(carpet));
         }
         protected void createBerryBushTags(Block moss, boolean hanging) {
-            builder(BlockTags.BEE_GROWABLES).add(core.getResourceKey(moss));
-            builder(BlockTags.WASHED_AWAY_BY_FLUIDS).add(core.getResourceKey(moss));
+            builder(BlockTags.BEE_GROWABLES).add(getRK(moss));
+            builder(BlockTags.WASHED_AWAY_BY_FLUIDS).add(getRK(moss));
             if (hanging) {
-                builder(BlockTags.CLIMBABLE).add(core.getResourceKey(moss));
+                builder(BlockTags.CLIMBABLE).add(getRK(moss));
             } else {
-                builder(BlockTags.FALL_DAMAGE_RESETTING).add(core.getResourceKey(moss));
-                builder(BlockTags.HAPPY_GHAST_AVOIDS).add(core.getResourceKey(moss));
-                builder(BlockTags.FOX_IMMUNE_TO).add(core.getResourceKey(moss));
-                builder(BlockTags.DANGEROUS_FOR_TELEPORTATION).add(core.getResourceKey(moss));
-                builder(BlockTags.PATHFINDING_DAMAGING).add(core.getResourceKey(moss));
+                builder(BlockTags.FALL_DAMAGE_RESETTING).add(getRK(moss));
+                builder(BlockTags.HAPPY_GHAST_AVOIDS).add(getRK(moss));
+                builder(BlockTags.FOX_IMMUNE_TO).add(getRK(moss));
+                builder(BlockTags.DANGEROUS_FOR_TELEPORTATION).add(getRK(moss));
+                builder(BlockTags.PATHFINDING_DAMAGING).add(getRK(moss));
             }
         }
 
@@ -139,36 +137,34 @@ public class SkyCoreDataGenAPI {
             for (ResourceKey<Block> blockResourceKey : resourceKeySet) addToTagIfPresent(tag, blockResourceKey);
         }
     }
-    public abstract static class SC_ItemTagsProvider extends FabricTagsProvider.ItemTagsProvider {
-        private final SkyCore.ModCore core;
-        public SC_ItemTagsProvider(SkyCore.ModCore core, FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registryLookupFuture) {
+    public abstract static class SC_ItemTagsProvider extends FabricTagsProvider.ItemTagsProvider implements ResourceKeyUtils {
+        public SC_ItemTagsProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registryLookupFuture) {
             super(output, registryLookupFuture);
-            this.core = core;
         }
         protected void createStoneSetTags(BlockFamily stoneFamily) {
-            addToTagIfPresent(BlockItemTags.STAIRS.item(), core.getResourceKey(stoneFamily.get(BlockFamily.Variant.STAIRS).asItem()));
-            addToTagIfPresent(BlockItemTags.SLABS.item(), core.getResourceKey(stoneFamily.get(BlockFamily.Variant.SLAB).asItem()));
-            addToTagIfPresent(ItemTags.WALLS, core.getResourceKey(stoneFamily.get(BlockFamily.Variant.WALL).asItem()));
+            addToTagIfPresent(BlockItemTags.STAIRS.item(), getRK(stoneFamily.get(BlockFamily.Variant.STAIRS).asItem()));
+            addToTagIfPresent(BlockItemTags.SLABS.item(), getRK(stoneFamily.get(BlockFamily.Variant.SLAB).asItem()));
+            addToTagIfPresent(ItemTags.WALLS, getRK(stoneFamily.get(BlockFamily.Variant.WALL).asItem()));
         }
         protected void createWoodSetTags(TagKey<Item> tagForLogs, ItemLike wood, ItemLike strippedWood, ItemLike sapling, BlockFamily woodFamily) {
             createWoodSetTags(tagForLogs, wood.asItem(), strippedWood.asItem(), sapling.asItem(), woodFamily);
         }
         protected void createWoodSetTags(TagKey<Item> tagForLogs, Item wood, Item strippedWood, Item sapling, BlockFamily woodFamily) {
-            builder(tagForLogs).add(core.getResourceKeys(woodFamily.get(BlockFamily.Variant.LOG).asItem(), wood, woodFamily.get(BlockFamily.Variant.STRIPPED_LOG).asItem(), strippedWood));
+            builder(tagForLogs).add(getRKs(woodFamily.get(BlockFamily.Variant.LOG).asItem(), wood, woodFamily.get(BlockFamily.Variant.STRIPPED_LOG).asItem(), strippedWood));
             builder(ItemTags.LOGS_THAT_BURN).addTag(tagForLogs);
 
-            addToTagIfPresent(ItemTags.PLANKS, core.getResourceKey(woodFamily.getBaseBlock().asItem()));
-            addToTagIfPresent(ItemTags.WOODEN_STAIRS, core.getResourceKey(woodFamily.get(BlockFamily.Variant.STAIRS).asItem()));
-            addToTagIfPresent(ItemTags.WOODEN_SLABS, core.getResourceKey(woodFamily.get(BlockFamily.Variant.SLAB).asItem()));
-            addToTagIfPresent(ItemTags.WOODEN_FENCES, core.getResourceKey(woodFamily.get(BlockFamily.Variant.FENCE).asItem()));
-            addToTagIfPresent(ItemTags.FENCE_GATES, core.getResourceKey(woodFamily.get(BlockFamily.Variant.FENCE_GATE).asItem()));
-            addToTagIfPresent(ItemTags.WOODEN_DOORS, core.getResourceKey(woodFamily.get(BlockFamily.Variant.DOOR).asItem()));
-            addToTagIfPresent(ItemTags.WOODEN_TRAPDOORS, core.getResourceKey(woodFamily.get(BlockFamily.Variant.TRAPDOOR).asItem()));
-            addToTagIfPresent(ItemTags.WOODEN_PRESSURE_PLATES, core.getResourceKey(woodFamily.get(BlockFamily.Variant.PRESSURE_PLATE).asItem()));
-            addToTagIfPresent(ItemTags.WOODEN_BUTTONS, core.getResourceKey(woodFamily.get(BlockFamily.Variant.BUTTON).asItem()));
-            addToTagIfPresent(ItemTags.SIGNS, core.getResourceKey(woodFamily.get(BlockFamily.Variant.SIGN).asItem()));
+            addToTagIfPresent(ItemTags.PLANKS, getRK(woodFamily.getBaseBlock().asItem()));
+            addToTagIfPresent(ItemTags.WOODEN_STAIRS, getRK(woodFamily.get(BlockFamily.Variant.STAIRS).asItem()));
+            addToTagIfPresent(ItemTags.WOODEN_SLABS, getRK(woodFamily.get(BlockFamily.Variant.SLAB).asItem()));
+            addToTagIfPresent(ItemTags.WOODEN_FENCES, getRK(woodFamily.get(BlockFamily.Variant.FENCE).asItem()));
+            addToTagIfPresent(ItemTags.FENCE_GATES, getRK(woodFamily.get(BlockFamily.Variant.FENCE_GATE).asItem()));
+            addToTagIfPresent(ItemTags.WOODEN_DOORS, getRK(woodFamily.get(BlockFamily.Variant.DOOR).asItem()));
+            addToTagIfPresent(ItemTags.WOODEN_TRAPDOORS, getRK(woodFamily.get(BlockFamily.Variant.TRAPDOOR).asItem()));
+            addToTagIfPresent(ItemTags.WOODEN_PRESSURE_PLATES, getRK(woodFamily.get(BlockFamily.Variant.PRESSURE_PLATE).asItem()));
+            addToTagIfPresent(ItemTags.WOODEN_BUTTONS, getRK(woodFamily.get(BlockFamily.Variant.BUTTON).asItem()));
+            addToTagIfPresent(ItemTags.SIGNS, getRK(woodFamily.get(BlockFamily.Variant.SIGN).asItem()));
 
-            addToTagIfPresent(ItemTags.SAPLINGS, core.getResourceKey(sapling));
+            addToTagIfPresent(ItemTags.SAPLINGS, getRK(sapling));
         }
         protected void addToTagIfPresent(TagKey<Item> tag, @Nullable ResourceKey<Item> itemResourceKeys) {
             if (itemResourceKeys != null) builder(tag).add(itemResourceKeys);
