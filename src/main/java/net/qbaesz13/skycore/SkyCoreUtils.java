@@ -27,7 +27,7 @@ import net.qbaesz13.skycore.mixin.accessors.FireBlockAccessors;
 import net.qbaesz13.skycore.registries.SC_Enchantments;
 
 import java.util.List;
-import java.util.function.Function;
+import java.util.function.Consumer;
 
 public interface SkyCoreUtils {
     static boolean wrapRangedWeaponHardcodedCallsIfPresent(ItemStack instance, Item item, Operation<Boolean> original) {
@@ -39,12 +39,12 @@ public interface SkyCoreUtils {
         }
         return original.call(instance, item);
     }
-    static void executeForPlayersWithinDistance(Level level, BlockPos blockPos, int distance, Function<Player, Void> function) {
+    static void executeForPlayersWithinDistance(Level level, BlockPos blockPos, int distance, Consumer<Player> function) {
         AABB box = new AABB(blockPos).inflate(distance);
         List<Player> list = level.getEntitiesOfClass(Player.class, box);
         if (!list.isEmpty()) {
             for (Player playerEntity : list) {
-                if (blockPos.closerToCenterThan(playerEntity.position(), distance)) function.apply(playerEntity);
+                if (blockPos.closerToCenterThan(playerEntity.position(), distance)) function.accept(playerEntity);
             }
         }
     }

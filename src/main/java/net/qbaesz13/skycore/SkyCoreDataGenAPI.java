@@ -54,7 +54,7 @@ public class SkyCoreDataGenAPI {
         public SC_BlockTagsProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registryLookupFuture) {
             super(output, registryLookupFuture);
         }
-        protected void createStoneSetTags(BlockFamily stoneFamily) {
+        public void createStoneSetTags(BlockFamily stoneFamily) {
             addToTagIfPresent(BlockTags.MINEABLE_WITH_PICKAXE, Set.of(
                     getRK(stoneFamily.getBaseBlock()),
                     getRK(stoneFamily.get(BlockFamily.Variant.STAIRS)),
@@ -64,7 +64,7 @@ public class SkyCoreDataGenAPI {
             addToTagIfPresent(BlockTags.SLABS, getRK(stoneFamily.get(BlockFamily.Variant.SLAB)));
             addToTagIfPresent(BlockTags.WALLS, getRK(stoneFamily.get(BlockFamily.Variant.WALL)));
         }
-        protected void createWoodSetTags(TagKey<Block> tagForLogs, Block wood, Block strippedWood, SaplingBlock sapling,
+        public void createWoodSetTags(TagKey<Block> tagForLogs, Block wood, Block strippedWood, SaplingBlock sapling,
                                          BlockFamily woodFamily, boolean isLogNatural) {
             builder(tagForLogs).add(getRKs(woodFamily.get(BlockFamily.Variant.LOG), wood, woodFamily.get(BlockFamily.Variant.STRIPPED_LOG), strippedWood));
             builder(BlockItemTags.LOGS_THAT_BURN.block()).addTag(tagForLogs);
@@ -87,16 +87,16 @@ public class SkyCoreDataGenAPI {
 
             if (isLogNatural) builder(BlockTags.OVERWORLD_NATURAL_LOGS).add(getRK(woodFamily.get(BlockFamily.Variant.LOG)));
         }
-        protected void createGrassTags(Block grass) {
+        public void createGrassTags(Block grass) {
             builder(BlockTags.REPLACEABLE_BY_TREES).add(getRK(grass));
             builder(BlockTags.REPLACEABLE_BY_MUSHROOMS).add(getRK(grass));
             builder(BlockTags.WASHED_AWAY_BY_FLUIDS).add(getRK(grass));
         }
-        protected void createSheepEdibleGrassTags(Block grass) {
+        public void createSheepEdibleGrassTags(Block grass) {
             builder(BlockTags.EDIBLE_FOR_SHEEP).add(getRK(grass));
             createGrassTags(grass);
         }
-        protected void createVanillaMossTags(Block moss, Block carpet) {
+        public void createVanillaMossTags(Block moss, Block carpet) {
             builder(BlockTags.SUPPORTS_SMALL_DRIPLEAF).add(getRK(moss));
             builder(BlockTags.SUPPORTS_BIG_DRIPLEAF).add(getRK(moss));
             builder(BlockTags.SNIFFER_EGG_HATCH_BOOST).add(getRK(moss));
@@ -104,7 +104,7 @@ public class SkyCoreDataGenAPI {
             builder(BlockTags.MANGROVE_ROOTS_CAN_GROW_THROUGH).add(getRK(carpet));
             createDefaultMossTags(moss, carpet);
         }
-        protected void createDefaultMossTags(Block moss, Block carpet) {
+        public void createDefaultMossTags(Block moss, Block carpet) {
             builder(BlockTags.MOSS_BLOCKS).add(getRK(moss));
             builder(BlockTags.DIRT).add(getRK(moss));
 
@@ -116,7 +116,7 @@ public class SkyCoreDataGenAPI {
             builder(BlockTags.REPLACEABLE_BY_MUSHROOMS).add(getRK(carpet));
             builder(BlockTags.WASHED_AWAY_BY_FLUIDS).add(getRK(carpet));
         }
-        protected void createBerryBushTags(Block moss, boolean hanging) {
+        public void createBerryBushTags(Block moss, boolean hanging) {
             builder(BlockTags.BEE_GROWABLES).add(getRK(moss));
             builder(BlockTags.WASHED_AWAY_BY_FLUIDS).add(getRK(moss));
             if (hanging) {
@@ -130,10 +130,10 @@ public class SkyCoreDataGenAPI {
             }
         }
 
-        protected void addToTagIfPresent(TagKey<Block> tag, @Nullable ResourceKey<Block> blockResourceKey) {
+        public void addToTagIfPresent(TagKey<Block> tag, @Nullable ResourceKey<Block> blockResourceKey) {
             if (blockResourceKey != null) builder(tag).add(blockResourceKey);
         }
-        protected void addToTagIfPresent(TagKey<Block> tag, Set<@Nullable ResourceKey<Block>> resourceKeySet) {
+        public void addToTagIfPresent(TagKey<Block> tag, Set<@Nullable ResourceKey<Block>> resourceKeySet) {
             for (ResourceKey<Block> blockResourceKey : resourceKeySet) addToTagIfPresent(tag, blockResourceKey);
         }
     }
@@ -141,15 +141,15 @@ public class SkyCoreDataGenAPI {
         public SC_ItemTagsProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registryLookupFuture) {
             super(output, registryLookupFuture);
         }
-        protected void createStoneSetTags(BlockFamily stoneFamily) {
+        public void createStoneSetTags(BlockFamily stoneFamily) {
             addToTagIfPresent(BlockItemTags.STAIRS.item(), getRK(stoneFamily.get(BlockFamily.Variant.STAIRS).asItem()));
             addToTagIfPresent(BlockItemTags.SLABS.item(), getRK(stoneFamily.get(BlockFamily.Variant.SLAB).asItem()));
             addToTagIfPresent(ItemTags.WALLS, getRK(stoneFamily.get(BlockFamily.Variant.WALL).asItem()));
         }
-        protected void createWoodSetTags(TagKey<Item> tagForLogs, ItemLike wood, ItemLike strippedWood, ItemLike sapling, BlockFamily woodFamily) {
+        public void createWoodSetTags(TagKey<Item> tagForLogs, ItemLike wood, ItemLike strippedWood, ItemLike sapling, BlockFamily woodFamily) {
             createWoodSetTags(tagForLogs, wood.asItem(), strippedWood.asItem(), sapling.asItem(), woodFamily);
         }
-        protected void createWoodSetTags(TagKey<Item> tagForLogs, Item wood, Item strippedWood, Item sapling, BlockFamily woodFamily) {
+        public void createWoodSetTags(TagKey<Item> tagForLogs, Item wood, Item strippedWood, Item sapling, BlockFamily woodFamily) {
             builder(tagForLogs).add(getRKs(woodFamily.get(BlockFamily.Variant.LOG).asItem(), wood, woodFamily.get(BlockFamily.Variant.STRIPPED_LOG).asItem(), strippedWood));
             builder(ItemTags.LOGS_THAT_BURN).addTag(tagForLogs);
 
@@ -166,21 +166,21 @@ public class SkyCoreDataGenAPI {
 
             addToTagIfPresent(ItemTags.SAPLINGS, getRK(sapling));
         }
-        protected void addToTagIfPresent(TagKey<Item> tag, @Nullable ResourceKey<Item> itemResourceKeys) {
+        public void addToTagIfPresent(TagKey<Item> tag, @Nullable ResourceKey<Item> itemResourceKeys) {
             if (itemResourceKeys != null) builder(tag).add(itemResourceKeys);
         }
-        protected void addToTagIfPresent(TagKey<Item> tag, Set<@Nullable ResourceKey<Item>> resourceKeySet) {
+        public void addToTagIfPresent(TagKey<Item> tag, Set<@Nullable ResourceKey<Item>> resourceKeySet) {
             for (ResourceKey<Item> itemResourceKey : resourceKeySet) addToTagIfPresent(tag, itemResourceKey);
         }
     }
     public abstract static class SC_BlockLootSubProvider extends FabricBlockLootSubProvider {
-        protected SC_BlockLootSubProvider(FabricPackOutput packOutput, CompletableFuture<HolderLookup.Provider> registriesFuture) {
+        public SC_BlockLootSubProvider(FabricPackOutput packOutput, CompletableFuture<HolderLookup.Provider> registriesFuture) {
             super(packOutput, registriesFuture);
         }
         /**
          * Based on {@link VanillaBlockLoot#generate}
          */
-        protected void addBerryBushDrops(Block berryBush, Item drop) {
+        public void addBerryBushDrops(Block berryBush, Item drop) {
             this.add(
                     berryBush,
                     block -> this.applyExplosionDecay(
@@ -213,12 +213,12 @@ public class SkyCoreDataGenAPI {
         public SC_ModelProvider(FabricPackOutput output) {
             super(output);
         }
-        protected void registerRotatedWoolAndCarpet(BlockModelGenerators bmg, Block wool, Block carpet) {
+        public void registerRotatedWoolAndCarpet(BlockModelGenerators bmg, Block wool, Block carpet) {
             bmg.createColoredBlockWithRandomRotations(TexturedModel.CUBE, List.of(wool));
             Variant variant = BlockModelGenerators.plainModel(TexturedModel.CARPET.get(wool).create(carpet, bmg.modelOutput));
             bmg.blockStateOutput.accept(MultiVariantGenerator.dispatch(carpet, BlockModelGenerators.createRotatedVariants(variant)));
         }
-        protected void registerBlockWith2Variants(BlockModelGenerators bmg, Block block) {
+        public void registerBlockWith2Variants(BlockModelGenerators bmg, Block block) {
             Identifier identifier1 = bmg.createSuffixedVariant(block, "1", ModelTemplates.CUBE_ALL, TextureMapping::cube);
             Identifier identifier2 = bmg.createSuffixedVariant(block, "2", ModelTemplates.CUBE_ALL, TextureMapping::cube);
             bmg.blockStateOutput.accept(MultiVariantGenerator.dispatch(block, BlockModelGenerators.variants(
@@ -227,7 +227,7 @@ public class SkyCoreDataGenAPI {
             )));
             bmg.registerSimpleItemModel(block, identifier1);
         }
-        protected void registerBerryBushBlock(BlockModelGenerators bmg, Block berryBushBlock) {
+        public void registerBerryBushBlock(BlockModelGenerators bmg, Block berryBushBlock) {
             bmg.blockStateOutput
                     .accept(
                             MultiVariantGenerator.dispatch(berryBushBlock)
@@ -239,11 +239,11 @@ public class SkyCoreDataGenAPI {
                                     )
                     );
         }
-        protected void createStoneSetModels(BlockModelGenerators bmg, BlockFamily stoneFamily) {
+        public void createStoneSetModels(BlockModelGenerators bmg, BlockFamily stoneFamily) {
             BlockModelGenerators.BlockFamilyProvider texturePool = bmg.family(stoneFamily.getBaseBlock());
             texturePool.generateFor(stoneFamily);
         }
-        protected void createWoodSetModels(BlockModelGenerators bmg, @Nullable Block log, @Nullable Block wood,
+        public void createWoodSetModels(BlockModelGenerators bmg, @Nullable Block log, @Nullable Block wood,
                                            @Nullable Block strippedLog, @Nullable Block strippedWood, BlockFamily woodFamily) {
             if (log != null && wood != null) bmg.woodProvider(log).log(log).wood(wood);
             if (strippedLog != null && strippedWood != null) bmg.woodProvider(strippedLog).log(strippedLog).wood(strippedWood);
@@ -255,7 +255,7 @@ public class SkyCoreDataGenAPI {
         public SC_RecipeProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registriesFuture) {
             super(output, registriesFuture);
         }
-        protected void offerMossyVariantRecipes(RecipeProvider recipeProvider, RecipeOutput output, Block mossyBlock, Block baseBlock) {
+        public void offerMossyVariantRecipes(RecipeProvider recipeProvider, RecipeOutput output, Block mossyBlock, Block baseBlock) {
             recipeProvider.shapeless(RecipeCategory.BUILDING_BLOCKS, Blocks.MOSSY_COBBLESTONE)
                     .requires(baseBlock)
                     .requires(Blocks.VINE)
@@ -268,7 +268,7 @@ public class SkyCoreDataGenAPI {
                     .unlockedBy("has_moss_block", recipeProvider.has(Blocks.MOSS_BLOCK))
                     .save(output, RecipeProvider.getConversionRecipeName(mossyBlock, Blocks.MOSS_BLOCK));
         }
-        protected void offerCookingRecipes(RecipeProvider recipeProvider, RecipeOutput output, ItemLike rawItem, ItemLike result,
+        public void offerCookingRecipes(RecipeProvider recipeProvider, RecipeOutput output, ItemLike rawItem, ItemLike result,
                                            float experience, int cookingTime, int smokingTime) {
             SimpleCookingRecipeBuilder.smelting(Ingredient.of(rawItem), RecipeCategory.FOOD, CookingBookCategory.FOOD, result, experience, cookingTime)
                     .unlockedBy(RecipeProvider.getHasName(rawItem), recipeProvider.has(rawItem))
@@ -277,7 +277,7 @@ public class SkyCoreDataGenAPI {
                     .unlockedBy(RecipeProvider.getHasName(rawItem), recipeProvider.has(rawItem))
                     .save(output, RecipeProvider.getItemName(result) + "_from_smoking");
         }
-        protected void offerCookingRecipes(RecipeProvider recipeProvider, RecipeOutput output, ItemLike rawItem, ItemLike result,
+        public void offerCookingRecipes(RecipeProvider recipeProvider, RecipeOutput output, ItemLike rawItem, ItemLike result,
                                            float experience, int cookingTime, int smokingTime, int campfireCookingTime) {
             offerCookingRecipes(recipeProvider, output, rawItem, result, experience, cookingTime, smokingTime);
             SimpleCookingRecipeBuilder.campfireCooking(Ingredient.of(rawItem), RecipeCategory.FOOD, result, experience, campfireCookingTime)
