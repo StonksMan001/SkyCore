@@ -163,7 +163,12 @@ public class SkyCoreDataGenAPI {
             addToTagIfPresent(ItemTags.WALLS, getRK(stoneFamily.get(BlockFamily.Variant.WALL).asItem()));
         }
         public void createWoodSetTags(TagKey<Item> tagForLogs, ItemLike wood, ItemLike strippedWood, ItemLike sapling, BlockFamily woodFamily) {
-            createWoodSetTags(tagForLogs, wood.asItem(), strippedWood.asItem(), sapling.asItem(), woodFamily);
+            createWoodSetTags(
+                    tagForLogs,
+                    wood != null ? wood.asItem() : null,
+                    strippedWood != null ? strippedWood.asItem() : null,
+                    sapling != null ? sapling.asItem() : null,
+                    woodFamily);
         }
         public void createWoodSetTags(TagKey<Item> tagForLogs, Item wood, Item strippedWood, Item sapling, BlockFamily woodFamily) {
             builder(tagForLogs).add(getRKs(woodFamily.get(BlockFamily.Variant.LOG).asItem(), wood, woodFamily.get(BlockFamily.Variant.STRIPPED_LOG).asItem(), strippedWood));
