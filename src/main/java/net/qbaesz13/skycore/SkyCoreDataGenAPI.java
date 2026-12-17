@@ -92,6 +92,17 @@ public class SkyCoreDataGenAPI {
             builder(BlockTags.REPLACEABLE_BY_MUSHROOMS).add(getRK(grass));
             builder(BlockTags.WASHED_AWAY_BY_FLUIDS).add(getRK(grass));
         }
+        public void createMushroomTags(Block mushroom) {
+            builder(BlockTags.ENDERMAN_HOLDABLE).add(getRK(mushroom));
+            builder(BlockTags.WALL_POST_OVERRIDE).add(getRK(mushroom));
+            builder(BlockTags.REPLACEABLE_BY_MUSHROOMS).add(getRK(mushroom));
+            builder(BlockTags.WASHED_AWAY_BY_FLUIDS).add(getRK(mushroom));
+        }
+        public void createMushroomBlockTags(Block mushroomBlock) {
+            builder(BlockTags.MINEABLE_WITH_AXE).add(getRK(mushroomBlock));
+            builder(BlockTags.REPLACEABLE_BY_MUSHROOMS).add(getRK(mushroomBlock));
+            builder(BlockTags.REPLACEABLE_BY_MUSHROOMS).add(getRK(mushroomBlock));
+        }
         public void createSheepEdibleGrassTags(Block grass) {
             builder(BlockTags.EDIBLE_FOR_SHEEP).add(getRK(grass));
             createGrassTags(grass);
@@ -128,6 +139,11 @@ public class SkyCoreDataGenAPI {
                 builder(BlockTags.DANGEROUS_FOR_TELEPORTATION).add(getRK(moss));
                 builder(BlockTags.PATHFINDING_DAMAGING).add(getRK(moss));
             }
+        }
+        public void createDefaultCropTags(Block crop) {
+            builder(BlockTags.CROPS).add(getRK(crop));
+            builder(BlockTags.MAINTAINS_FARMLAND).add(getRK(crop));
+            builder(BlockTags.WASHED_AWAY_BY_FLUIDS).add(getRK(crop));
         }
 
         public void addToTagIfPresent(TagKey<Block> tag, @Nullable ResourceKey<Block> blockResourceKey) {
