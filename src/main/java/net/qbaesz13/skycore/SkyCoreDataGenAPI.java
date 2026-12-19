@@ -162,17 +162,19 @@ public class SkyCoreDataGenAPI {
             addToTagIfPresent(BlockItemTags.SLABS.item(), getRK(stoneFamily.get(BlockFamily.Variant.SLAB).asItem()));
             addToTagIfPresent(ItemTags.WALLS, getRK(stoneFamily.get(BlockFamily.Variant.WALL).asItem()));
         }
-        public void createWoodSetTags(TagKey<Item> tagForLogs, ItemLike wood, ItemLike strippedWood, ItemLike sapling, BlockFamily woodFamily) {
+        public void createWoodSetTags(TagKey<Item> tagForLogs, ItemLike wood, ItemLike strippedWood, ItemLike sapling, BlockFamily woodFamily, boolean usableAsFuel) {
             createWoodSetTags(
                     tagForLogs,
                     wood != null ? wood.asItem() : null,
                     strippedWood != null ? strippedWood.asItem() : null,
                     sapling != null ? sapling.asItem() : null,
-                    woodFamily);
+                    woodFamily,
+                    usableAsFuel
+            );
         }
-        public void createWoodSetTags(TagKey<Item> tagForLogs, Item wood, Item strippedWood, Item sapling, BlockFamily woodFamily) {
+        public void createWoodSetTags(TagKey<Item> tagForLogs, Item wood, Item strippedWood, Item sapling, BlockFamily woodFamily, boolean usableAsFuel) {
             builder(tagForLogs).add(getRKs(woodFamily.get(BlockFamily.Variant.LOG).asItem(), wood, woodFamily.get(BlockFamily.Variant.STRIPPED_LOG).asItem(), strippedWood));
-            builder(ItemTags.LOGS_THAT_BURN).addTag(tagForLogs);
+            if (usableAsFuel) builder(ItemTags.LOGS_THAT_BURN).addTag(tagForLogs);
 
             addToTagIfPresent(ItemTags.PLANKS, getRK(woodFamily.getBaseBlock().asItem()));
             addToTagIfPresent(ItemTags.WOODEN_STAIRS, getRK(woodFamily.get(BlockFamily.Variant.STAIRS).asItem()));
