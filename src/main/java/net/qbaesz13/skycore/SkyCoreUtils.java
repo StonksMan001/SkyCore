@@ -93,4 +93,7 @@ public interface SkyCoreUtils {
     static int getBurnChance(Block block) {
         return ((FireBlockAccessors) Blocks.FIRE).getBurnOdds().getInt(block);
     }
+    static int getIgniteChance(Block block) {
+        return ((FireBlockAccessors) Blocks.FIRE).getIgniteOdds().getInt(block);
+    }
 }
