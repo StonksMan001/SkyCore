@@ -13,23 +13,17 @@ import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntPr
 import net.minecraft.world.level.storage.loot.providers.number.ints.ResolvableInt;
 
 public class SkyCoreSpecialPropertiesAPI {
-    public interface FuelItemsHelper {
-        default void createFuelItemInstance(DefaultItemComponentEvents.ModifyContext modifyContext, ItemLike itemLike, int value) {
-            modifyContext.modify(itemLike.asItem(), builder -> {
-                builder.set(DataComponents.COOKING_FUEL, new CookingFuel(new ResolvableInt.Constant(value), new ResolvableFloat.Constant(1)));
-            });
-        }
+    public static void createFuelItemInstance(DefaultItemComponentEvents.ModifyContext modifyContext, ItemLike itemLike, int value) {
+        modifyContext.modify(itemLike.asItem(), builder -> {
+            builder.set(DataComponents.COOKING_FUEL, new CookingFuel(new ResolvableInt.Constant(value), new ResolvableFloat.Constant(1)));
+        });
     }
-    public interface CompostableItemsHelper {
-        default void createCompostableItemInstance(DefaultItemComponentEvents.ModifyContext modifyContext, ItemLike itemLike, ResourceKey<ContextIntProvider> key) {
-            modifyContext.modify(itemLike.asItem(), builder -> {
-                builder.set(DataComponents.COMPOSTABLE, new Compostable(ResolvableInt.fromKey(key)));
-            });
-        }
+    public static void createCompostableItemInstance(DefaultItemComponentEvents.ModifyContext modifyContext, ItemLike itemLike, ResourceKey<ContextIntProvider> key) {
+        modifyContext.modify(itemLike.asItem(), builder -> {
+            builder.set(DataComponents.COMPOSTABLE, new Compostable(ResolvableInt.fromKey(key)));
+        });
     }
-    public interface FlammableBlocksHelper {
-        default void createFlammableBlockInstance(Block flammableBlock, Block parent) {
-            FlammableBlockRegistry.getDefaultInstance().add(flammableBlock, SkyCoreUtils.getIgniteChance(parent), SkyCoreUtils.getBurnChance(parent));
-        }
+    public static void createFlammableBlockInstance(Block flammableBlock, Block parent) {
+        FlammableBlockRegistry.getDefaultInstance().add(flammableBlock, SkyCoreUtils.getIgniteChance(parent), SkyCoreUtils.getBurnChance(parent));
     }
 }
