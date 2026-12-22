@@ -14,21 +14,21 @@ import net.minecraft.world.level.storage.loot.providers.number.ints.ResolvableIn
 
 public class SkyCoreSpecialPropertiesAPI {
     public interface FuelItemsHelper {
-        static void createFuelItemInstance(DefaultItemComponentEvents.ModifyContext modifyContext, ItemLike itemLike, int value) {
+        default void createFuelItemInstance(DefaultItemComponentEvents.ModifyContext modifyContext, ItemLike itemLike, int value) {
             modifyContext.modify(itemLike.asItem(), builder -> {
                 builder.set(DataComponents.COOKING_FUEL, new CookingFuel(new ResolvableInt.Constant(value), new ResolvableFloat.Constant(1)));
             });
         }
     }
     public interface CompostableItemsHelper {
-        static void createCompostableItemInstance(DefaultItemComponentEvents.ModifyContext modifyContext, ItemLike itemLike, ResourceKey<ContextIntProvider> key) {
+        default void createCompostableItemInstance(DefaultItemComponentEvents.ModifyContext modifyContext, ItemLike itemLike, ResourceKey<ContextIntProvider> key) {
             modifyContext.modify(itemLike.asItem(), builder -> {
                 builder.set(DataComponents.COMPOSTABLE, new Compostable(ResolvableInt.fromKey(key)));
             });
         }
     }
     public interface FlammableBlocksHelper {
-        static void createFlammableBlockInstance(Block flammableBlock, Block parent) {
+        default void createFlammableBlockInstance(Block flammableBlock, Block parent) {
             FlammableBlockRegistry.getDefaultInstance().add(flammableBlock, SkyCoreUtils.getIgniteChance(parent), SkyCoreUtils.getBurnChance(parent));
         }
     }
