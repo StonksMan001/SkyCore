@@ -26,7 +26,7 @@ public abstract class Fox$FoxEatBerriesGoalMixin {
     @WrapOperation(method = "pickSweetBerries", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/animal/fox/Fox;setItemSlot(Lnet/minecraft/world/entity/EquipmentSlot;Lnet/minecraft/world/item/ItemStack;)V"))
     private void fn3(Fox instance, EquipmentSlot equipmentSlot, ItemStack itemStack, Operation<Void> original, @Local(name = "state", argsOnly = true) BlockState state) {
         if (state.getBlock() instanceof SC_BerryBushBlock berryBushBlock) {
-            original.call(instance, equipmentSlot, new ItemStack(berryBushBlock.berriesItem));
+            original.call(instance, equipmentSlot, new ItemStack(berryBushBlock.getBerriesItem()));
         } else {
             original.call(instance, equipmentSlot, itemStack);
         }
@@ -34,7 +34,7 @@ public abstract class Fox$FoxEatBerriesGoalMixin {
     @WrapOperation(method = "pickSweetBerries", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/Block;popResource(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/item/ItemStack;)V"))
     private void fn4(Level level, BlockPos pos, ItemStack itemStack, Operation<Void> original, @Local(name = "state", argsOnly = true) BlockState state) {
         if (state.getBlock() instanceof SC_BerryBushBlock berryBushBlock) {
-            original.call(level, pos, new ItemStack(berryBushBlock.berriesItem, itemStack.count()));
+            original.call(level, pos, new ItemStack(berryBushBlock.getBerriesItem(), itemStack.count()));
         } else {
             original.call(level, pos, itemStack);
         }

@@ -21,7 +21,7 @@ public abstract class SC_BerryBushBlock extends SweetBerryBushBlock {
     public SC_BerryBushBlock(Properties properties) {
         super(properties);
     }
-    protected abstract ItemLike getBerriesItem();
+    public abstract ItemLike getBerriesItem();
     @Override @NullMarked
     protected ItemStack getCloneItemStack(final LevelReader level, final BlockPos pos, final BlockState state, final boolean includeData) {
         return new ItemStack(this.getBerriesItem());
