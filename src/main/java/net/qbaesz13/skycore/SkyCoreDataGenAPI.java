@@ -44,6 +44,7 @@ import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
 import net.minecraft.world.level.storage.loot.predicates.MatchBlock;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.NonNull;
 
 import java.util.List;
 import java.util.Set;
@@ -64,8 +65,8 @@ public class SkyCoreDataGenAPI {
             addToTagIfPresent(BlockTags.SLABS, getRK(stoneFamily.get(BlockFamily.Variant.SLAB)));
             addToTagIfPresent(BlockTags.WALLS, getRK(stoneFamily.get(BlockFamily.Variant.WALL)));
         }
-        public void createWoodSetTags(TagKey<Block> tagForLogs, Block wood, Block strippedWood, SaplingBlock sapling,
-                                         BlockFamily woodFamily, boolean isLogNatural) {
+        public void createWoodSetTags(@NonNull TagKey<Block> tagForLogs, @Nullable Block wood, @Nullable Block strippedWood, @Nullable Block shelf,
+                                      @Nullable SaplingBlock sapling, @NonNull BlockFamily woodFamily, boolean isLogNatural) {
             builder(tagForLogs).add(getRKs(woodFamily.get(BlockFamily.Variant.LOG), wood, woodFamily.get(BlockFamily.Variant.STRIPPED_LOG), strippedWood));
             builder(BlockItemTags.LOGS_THAT_BURN.block()).addTag(tagForLogs);
 
@@ -83,7 +84,8 @@ public class SkyCoreDataGenAPI {
             addToTagIfPresent(BlockTags.CEILING_HANGING_SIGNS, getRK(woodFamily.get(BlockFamily.Variant.HANGING_SIGN)));
             addToTagIfPresent(BlockTags.WALL_HANGING_SIGNS, getRK(woodFamily.get(BlockFamily.Variant.WALL_HANGING_SIGN)));
 
-            addToTagIfPresent(BlockItemTags.SAPLINGS.block(), getRK(sapling));
+            addToTagIfPresent(BlockTags.WOODEN_SHELVES, getRK(shelf));
+            addToTagIfPresent(BlockTags.SAPLINGS, getRK(sapling));
 
             if (isLogNatural) builder(BlockTags.OVERWORLD_NATURAL_LOGS).add(getRK(woodFamily.get(BlockFamily.Variant.LOG)));
         }
@@ -162,18 +164,19 @@ public class SkyCoreDataGenAPI {
             addToTagIfPresent(BlockItemTags.SLABS.item(), getRK(stoneFamily.get(BlockFamily.Variant.SLAB).asItem()));
             addToTagIfPresent(ItemTags.WALLS, getRK(stoneFamily.get(BlockFamily.Variant.WALL).asItem()));
         }
-        public void createWoodSetTags(TagKey<Item> tagForLogs, ItemLike wood, ItemLike strippedWood, ItemLike sapling, BlockFamily woodFamily, boolean usableAsFuel) {
-            createWoodSetTags(
-                    tagForLogs,
-                    wood != null ? wood.asItem() : null,
-                    strippedWood != null ? strippedWood.asItem() : null,
-                    sapling != null ? sapling.asItem() : null,
-                    woodFamily,
-                    usableAsFuel
-            );
-        }
-        public void createWoodSetTags(TagKey<Item> tagForLogs, Item wood, Item strippedWood, Item sapling, BlockFamily woodFamily, boolean usableAsFuel) {
-            builder(tagForLogs).add(getRKs(woodFamily.get(BlockFamily.Variant.LOG).asItem(), wood, woodFamily.get(BlockFamily.Variant.STRIPPED_LOG).asItem(), strippedWood));
+        public void createWoodSetTags(@NonNull TagKey<Item> tagForLogs, @Nullable ItemLike wood, @Nullable ItemLike strippedWood, @Nullable ItemLike shelf,
+                                      @Nullable ItemLike sapling, @NonNull BlockFamily woodFamily, boolean usableAsFuel) {
+            Item woodItem = wood != null ? wood.asItem() : null;
+            Item strippedWoodItem = strippedWood != null ? strippedWood.asItem() : null;
+            Item shelfItem = shelf != null ? shelf.asItem() : null;
+            Item saplingItem = sapling != null ? sapling.asItem() : null;
+
+            builder(tagForLogs).add(getRKs(
+                    woodFamily.get(BlockFamily.Variant.LOG).asItem(),
+                    woodItem,
+                    woodFamily.get(BlockFamily.Variant.STRIPPED_LOG).asItem(),
+                    strippedWoodItem
+            ));
             if (usableAsFuel) builder(ItemTags.LOGS_THAT_BURN).addTag(tagForLogs);
 
             addToTagIfPresent(ItemTags.PLANKS, getRK(woodFamily.getBaseBlock().asItem()));
@@ -187,10 +190,11 @@ public class SkyCoreDataGenAPI {
             addToTagIfPresent(ItemTags.WOODEN_BUTTONS, getRK(woodFamily.get(BlockFamily.Variant.BUTTON).asItem()));
             addToTagIfPresent(ItemTags.SIGNS, getRK(woodFamily.get(BlockFamily.Variant.SIGN).asItem()));
 
-            addToTagIfPresent(ItemTags.SAPLINGS, getRK(sapling));
+            addToTagIfPresent(ItemTags.WOODEN_SHELVES, getRK(shelfItem));
+            addToTagIfPresent(ItemTags.SAPLINGS, getRK(saplingItem));
         }
-        public void addToTagIfPresent(TagKey<Item> tag, @Nullable ResourceKey<Item> itemResourceKeys) {
-            if (itemResourceKeys != null) builder(tag).add(itemResourceKeys);
+        public void addToTagIfPresent(TagKey<Item> tag, @Nullable ResourceKey<Item> itemResourceKey) {
+            if (itemResourceKey != null) builder(tag).add(itemResourceKey);
         }
         public void addToTagIfPresent(TagKey<Item> tag, Set<@Nullable ResourceKey<Item>> resourceKeySet) {
             for (ResourceKey<Item> itemResourceKey : resourceKeySet) addToTagIfPresent(tag, itemResourceKey);
@@ -229,7 +233,6 @@ public class SkyCoreDataGenAPI {
                                     )
                     )
             );
-
         }
     }
     public abstract static class SC_ModelProvider extends FabricModelProvider {
@@ -267,9 +270,10 @@ public class SkyCoreDataGenAPI {
             texturePool.generateFor(stoneFamily);
         }
         public void createWoodSetModels(BlockModelGenerators bmg, @Nullable Block log, @Nullable Block wood,
-                                           @Nullable Block strippedLog, @Nullable Block strippedWood, BlockFamily woodFamily) {
+                                        @Nullable Block strippedLog, @Nullable Block strippedWood, @Nullable Block shelf, BlockFamily woodFamily) {
             if (log != null && wood != null) bmg.woodProvider(log).log(log).wood(wood);
             if (strippedLog != null && strippedWood != null) bmg.woodProvider(strippedLog).log(strippedLog).wood(strippedWood);
+            if (shelf != null) bmg.createShelf(shelf, strippedLog != null ? strippedLog : woodFamily.getBaseBlock());
             BlockModelGenerators.BlockFamilyProvider texturePool = bmg.family(woodFamily.getBaseBlock());
             texturePool.generateFor(woodFamily);
         }
