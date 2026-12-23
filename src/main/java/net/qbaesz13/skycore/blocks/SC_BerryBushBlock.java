@@ -17,15 +17,14 @@ import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.BlockHitResult;
 import org.jspecify.annotations.NullMarked;
 
-public class SC_BerryBushBlock extends SweetBerryBushBlock {
-    public final Item berriesItem;
-    public SC_BerryBushBlock(Properties properties, ItemLike berriesItem) {
+public abstract class SC_BerryBushBlock extends SweetBerryBushBlock {
+    public SC_BerryBushBlock(Properties properties) {
         super(properties);
-        this.berriesItem = berriesItem.asItem();
     }
+    protected abstract ItemLike getBerriesItem();
     @Override @NullMarked
     protected ItemStack getCloneItemStack(final LevelReader level, final BlockPos pos, final BlockState state, final boolean includeData) {
-        return new ItemStack(this.berriesItem);
+        return new ItemStack(this.getBerriesItem());
     }
     /**
      * Identical to {@link SweetBerryBushBlock#useWithoutItem} except Section#1
@@ -36,7 +35,7 @@ public class SC_BerryBushBlock extends SweetBerryBushBlock {
             if (level instanceof ServerLevel serverLevel) {
                 /* <Section#1> */
                 int j = 1 + level.getRandom().nextInt(2);
-                popResource(level, pos, new ItemStack(this.berriesItem, j + (state.getValue(AGE) == 3 ? 1 : 0)));
+                popResource(level, pos, new ItemStack(this.getBerriesItem(), j + (state.getValue(AGE) == 3 ? 1 : 0)));
                 /* </Section#1> */
                 serverLevel.playSound(null, pos, SoundEvents.SWEET_BERRY_BUSH_PICK_BERRIES, SoundSource.BLOCKS, 1.0F, 0.8F + serverLevel.getRandom().nextFloat() * 0.4F);
                 BlockState newState = state.setValue(AGE, 1);
