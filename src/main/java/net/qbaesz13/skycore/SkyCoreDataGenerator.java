@@ -8,6 +8,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.core.RegistrySetBuilder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.tags.EnchantmentTagsProvider;
+import net.minecraft.tags.EnchantmentTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.qbaesz13.skycore.registries.SC_EnchantmentTags;
@@ -47,6 +48,8 @@ public class SkyCoreDataGenerator implements DataGeneratorEntrypoint {
 				tag(SC_EnchantmentTags.PRIMITIVENESS_CURSE_EXCLUSIVE)
 						.add(Enchantments.MENDING)
 						.add(Enchantments.UNBREAKING);
+				tag(EnchantmentTags.CURSE)
+						.add(SC_Enchantments.PRIMITIVENESS_CURSE);
 			}
 		}));
 	}
